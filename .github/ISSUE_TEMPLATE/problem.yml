@@ -1,0 +1,21 @@
+name: Report a problem
+description: Something went wrong while building or playing
+body:
+  - type: markdown
+    attributes:
+      value: "Never post game files, keys or saves, and don't ask for them. Read a log before posting it: it can show your Windows user name."
+  - type: input
+    id: version
+    attributes: {label: Builder version, description: "In the builder's window title", placeholder: "0.1.0"}
+    validations: {required: true}
+  - type: input
+    id: pc
+    attributes: {label: Your PC, description: "Graphics card, processor, memory, Windows version"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "What you did, in which mission, at which resolution and frame rate, and with how many players"}
+    validations: {required: true}
+  - type: textarea
+    id: log
+    attributes: {label: Log, description: "In the game: File > Open Log. While building: the text in the window.", render: text}

@@ -1,0 +1,69 @@
+# Troubleshooting
+
+## Building
+
+**"The update is not version 1.4.1."** Only update 1.4.1 works. Choose that update's file.
+
+**"The keys file doesn't have the keys this game needs", or "can't be read with these keys".** The keys file is too old
+for this game, or is not a keys file. If only one game file fails, it may be missing its own
+title key; a title keys file (`title.keys`) in the folder you search is then used too. We can't help with getting keys.
+
+**"The builder could not start."** Unzip the whole folder first, then start the app from the unzipped folder.
+
+**The build stops with an error.** The end of the text in the app's window shows where. The usual causes are:
+
+- a full disk: keep 30 GB free
+- the game still running: close it, then build again
+- antivirus software blocking the bundled compiler: check its history
+
+Pressing Build again continues where it can.
+
+**Windows warns about an unknown publisher.** The app is not signed. Only download it from this project's Releases
+page.
+
+## Starting
+
+**"The port needs a graphics card with Vulkan 1.3."** Update the graphics driver. Older cards than the NVIDIA GTX 900
+or AMD RX 400 series can't run it. On a laptop with two graphics chips, pick the faster one in Graphics > Graphics Card.
+
+**"This copy of the port was built for processors with AVX2."** The port was built on another PC. Build it on this one.
+
+**It stutters in the first minutes.** Shaders are still being prepared. Game > Shader Cache > Build All Known Shaders
+Now does it in one go.
+
+## Playing
+
+**It runs slowly.** Lower Graphics > Resolution, then the frame rate. Two or more players need much more power.
+
+**The mouse is caught in the window.** Press Ctrl+M or Esc.
+
+**The camera or hero moves by itself.** Raise Controls > Stick Dead Zone.
+
+**A and B are swapped.** Controls > Face Buttons switches between Nintendo positions and printed letters.
+
+**The NVIDIA DLSS menu is grey.** This download doesn't include NVIDIA's files.
+
+**The game stops loading or a mission does not go on.** Several causes have been fixed, but please report it, with the
+mission's name, your frame rate and your resolution. Setting 30 FPS and trying again may help meanwhile.
+
+## Online
+
+**The room does not appear in the list.** The list shows your home network and addresses you used before. Check that
+both PCs have the same version, and that Windows' firewall allows the port on private networks. Over the internet,
+type the host's address.
+
+**Friends can't connect over the internet.** The host's router has to pass on TCP port 38455 to the host's PC.
+
+**Wrong password too often.** After ten wrong tries in a row the room lets nobody else in. Close it and open it again.
+
+## Reporting a problem
+
+Open an issue and include:
+
+- the builder's version (in its window title)
+- your graphics card, processor and amount of memory
+- what you did, in which mission, with which resolution and frame rate
+- the log: File > Open Log in the game, or the text of the builder's window
+
+**Before you post a log,** read through it: it holds folder names, which often include your Windows user name, and the
+names of your controllers. Never post game files, keys, saves, or anything from the install folder except the log.

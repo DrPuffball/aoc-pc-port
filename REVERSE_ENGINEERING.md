@@ -1,0 +1,129 @@
+# How the port works, and what is known about the game's code
+
+For the next person (human or AI) working on the port. How the game keeps its state (saves, quests, runes, battle data)
+is described in the [Archipelago project's REVERSE_ENGINEERING.md](https://github.com/DrPuffball/aoc-archipelago/blob/main/REVERSE_ENGINEERING.md);
+this file covers the port.
+
+All addresses are offsets into the main module of **version 1.4.1** (build id `e5f275b5d0889899`). Labels:
+**[confirmed]** seen working in the running game, **[read]** read from code or data, **[guess]** needs a test. No game
+code or data is part of this project; you need your own copy to repeat any of this.
+
+## 1. The idea
+
+The game is one ARM64 program that reaches the system only through 411 imported functions and the NVN graphics API. It
+makes no system calls and reads no system registers [read]. So its code can be translated once, ahead of time, and the
+imports written again for Windows:
+
+1. `recomp/` translates every function of the main module from ARM64 to C.
+2. A normal compiler (GCC) turns that C into x86-64 code.
+3. `runtime/` supplies everything the game expected from the console: memory, threads, files, input, sound, graphics.
+
+The console's own support modules (`sdk`, `subsdk0`, `rtld`) are not used.
+
+## 2. Where things are (in the download: app/native_port)
+
+| File | What it does |
+|---|---|
+| `tools/builder/builder_app.py`, `nxextract.py` | the builder window; reading the player's packages with the player's keys |
+| `build_port.py` | the build: recompile, compile, prepare shaders, write the settings file |
+| `recomp/nso.py`, `a64c.py`, `build.py` | program loader, instruction translator, function discovery and output |
+| `recomp/fps_patch.py` | the places in the game's code that are changed: frame timing and fixes |
+| `recomp/port_hooks.txt` | game functions the runtime acts on at entry or exit |
+| `runtime/core.cpp` | memory, start-up, calls between game functions, hooks, players 3 and 4, settings |
+| `runtime/hle_*.cpp` | operating system, C library, services and display functions |
+| `runtime/nvn_*.cpp`, `renderer.cpp`, `vk.cpp`, `post.cpp` | NVN recorded and drawn with Vulkan; output filters |
+| `runtime/framerate.cpp` | frame pacing and everything that keeps game speed real |
+| `runtime/movie.cpp`, `audio_out.cpp` | VP9 movies and sound |
+| `runtime/online.cpp`, `online_rooms.cpp` | online play |
+| `shadertool/` | translates the game's shaders to SPIR-V (uses Eden's shader recompiler) |
+
+## 3. The recompiler
+
+- About 52,500 functions and 7.3 million instructions; only 170 different ARM64 instructions are used [read].
+- Functions are found from exports, relocations into the code section (44,694 of them), and direct calls.
+- `switch` tables are recovered from the compiler's usual pattern, with the bound taken from the comparison before it.
+- Fused multiply-add must stay fused, and the C compiler must not fuse anything else (`-ffp-contract=off`), or physics drift.
+- Game memory sits at a fixed place in a large reserved range, so a game address plus a constant is a PC address.
+
+## 4. Memory
+
+- At start-up (`0x8AD920`) the game takes one block and divides it into 15 heaps with fixed sizes. The table is at
+  `0x2B63490`: pointers, then sizes at +0x78 and alignments at +0xF0 [confirmed].
+- The graphics pools are fixed too: 1.5 GB for render targets, 215 MB for buffers, 101 MB for other data. They fit the
+  original 1440x810 picture. Above that, loading stops without an error message. The port reports the original size for
+  larger render targets, and gives the buffer pool more room [confirmed].
+- The heap for texture uploads is only 48 MB (size at `0x8AF578`). See section 7.
+
+## 5. Graphics
+
+- The game records NVN commands; the port keeps them per frame and a second thread draws them with Vulkan 1.3.
+- The 3D picture is 1440x810 on the console. The finished picture and the HUD are drawn at 1920x1080 (slot `0x277BF08`).
+  For higher resolutions the port enlarges both, and scales viewports to match.
+- Shaders are translated before the first start. Indirect branches in shaders read their targets from the program's own
+  constants, which therefore have to be saved with each shader.
+- Quads drawn with an indirect command need to be turned into triangles first, or thin white lines cross the screen.
+- Objects between camera and hero fade with a 4x4 dot pattern. It looks right only if the final picture is not shrunk by
+  a single bilinear step.
+
+## 6. Frame rate
+
+The game was written for 30 updates a second. The length of an update is a number at `0x26A2290`, in 1/60 s (2.0 on the
+console), with a whole-number version at `0x26A2284`. Setting them from real time keeps most of the game at normal speed.
+These patterns break, and each one was found and fixed at least once [confirmed]:
+
+| Pattern | Example |
+|---|---|
+| The step is cut to a whole number | the map's clock (`0x11FC40`); battle countdowns stopped above 133 FPS |
+| A timer is compared with "equal" | the tower jump scene waits for exactly 320.0 (`0xFA0B20`) and could miss it: endless loading |
+| A timer started on an update with whole step 0 never runs | mission scripts: "defeat the Guardian" never finished |
+| A limit is written as "N frames x this update's step" | Stasis beeps (`0x141BB0`) and blinking (`0x919B0`) |
+| A fixed change per update | korok pinwheels (`0xAB7A00`), rod aiming, camera smoothing |
+| A formula that divides by the step | updraft glides (`0x1538C0`): heroes shot past the ledge |
+
+Story cutscenes are made for 30 and stay there. They are recognised by the script's motion command (`0x1648E80`).
+
+## 7. Loading that never ends
+
+There were several causes, all confirmed by comparing a good run with a bad one:
+
+- Too little graphics memory at high resolution (section 4).
+- The tower jump timer (section 6).
+- On a fast PC, many textures unpack at once and the shared upload heap is full for a few milliseconds. The game gives up
+  on that texture and never asks again. The port waits and retries, and uses a larger heap.
+- The loader's queue can be read before an entry is completely written. The reader now waits for it.
+
+Method that worked for "something never happens": record which functions run in a good and a bad run, and look at the
+first function that only one of them calls.
+
+## 8. Players
+
+- Hero manager at `[0x2780A68]`, party data at `[0x2780A80]`, camera manager at `[0x2780A70]` (cameras 0x340 apart; +0x17C
+  shape, +0x31C view lines, +0x330 full screen).
+- A party record holds its owner at +8 (0 or 1 = player 1 or 2, 2 = the computer), the character at +0x10, and the unit's
+  place at +0x18.
+- The game knows two players. Players 3 and 4 are run by letting the same code see them as player 1 or 2 for the part of
+  each update that handles their hero, controls, camera or map.
+- Heroes who are far away do not exist as units. In missions with fewer heroes, unlocked ones are added to the party
+  before the battle, and moved along when the mission script moves player 1.
+- Online: only the host runs the game. Guests get VP8 video and Opus sound over one encrypted connection
+  (PBKDF2, AES-256-GCM) and send their controls. Rooms on a home network are found by a UDP question on port 38455.
+
+## 9. Controls
+
+- Motion goes through the game's own six-axis input, as on the console.
+- The mouse turns the camera directly instead of acting as a stick; when an aiming sight is active it moves the sight.
+- A unit's running move is behind the pointer at +0x1B8: +0x40 is the move, +0x42 its kind. Impa's two steered attacks are
+  kinds 3 and 0x13 [confirmed].
+
+## 10. Speed
+
+- The limit is the game's main thread at 1080p with one player, and the drawing thread with three or four.
+- Finding changed memory costs the most outside the game's own code. The port asks Windows which pages were written, and a
+  helper thread prepares pages that change regularly (8% less time per frame in a standing scene).
+
+## 11. Open questions
+
+- Uneven camera movement at the Sheikah Tower at high frame rates.
+- Correct motion of characters for DLSS (only camera motion is known to it).
+- Ultrawide pictures: the HUD and menus are made for 16:9.
+- AMD and Intel graphics cards, PCs with less than 32 GB of memory, and online play between two PCs are untested.

@@ -1,0 +1,114 @@
+# Setup guide
+
+## 1. What you need
+
+- Windows 10 or 11, 64-bit, and a graphics card with Vulkan 1.3 and a current driver
+- About 30 GB of free space
+- Your own copy of the game, as files:
+  - the base game (one NSP file)
+  - update **1.4.1** (one NSP file; no other version works)
+  - your keys file for that game (`prod.keys`)
+  - optional: the DLC (Pulse of the Ancients, Guardian of Remembrance) and the bonuses (Digital Preorder Bonus, Expansion
+    Pass Purchase Bonus), one NSP file each, all or only some
+
+Nothing is provided or linked here, and this guide can't tell you how to get these files.
+
+## 2. Build the port
+
+1. Unzip the whole `AoC PC Port Builder` folder. Don't start the app from inside the zip.
+2. Start `AoC PC Port Builder.exe`. Windows may say the publisher is unknown, because the app is not signed.
+3. Press **Find my files in a folder...** and pick the folder your files are in. The app recognises the base game, the
+   update, the DLC and your keys file by their contents and fills in the list. It looks only in that folder and the
+   folders inside it. If your keys file is somewhere else, choose it yourself and the search finishes.
+   You can also pick each file with its **Choose...** button. Each DLC and bonus has its own row; leave the
+   ones you don't have empty. **Clear** empties a row. Then choose the folder where the port should go.
+4. Press **Build**. The app checks your files first and says in plain words if one is wrong. Then it extracts the game
+   data, rebuilds the game's code for your processor and prepares the shaders for your graphics card.
+5. Wait for "Done". On the test PC a first build took about 25 minutes. The PC is busy meanwhile.
+
+The app makes a desktop shortcut, "Hyrule Warriors AoC (PC port)". Your settings and saves are in the `port` folder
+inside the install folder.
+
+**No DLC?** Leave those rows empty. The game is built without it. To add DLC later, choose the files and build again.
+
+**Updating to a newer builder:** build into the same install folder. Your saves and settings stay, and it takes only a
+few minutes. Copy the `saves` folder somewhere safe first
+(in the game: File > Open Save Folder shows where it is).
+
+**Moving to another PC or graphics card:** build again there. The port is made for the PC it was built on.
+
+## 3. First start
+
+A window asks whether to connect to Archipelago. Choose **Play without Archipelago** for the normal game. You can also
+import an existing Age of Calamity save there (the file named `svdt`), or start a new one.
+
+Good settings to begin with, in the **Graphics** menu:
+
+| Your goal | Preset |
+|---|---|
+| Like the console | Switch |
+| Smooth on most PCs | Balanced (60 FPS, 1080p) |
+| Sharper | High (60 FPS, 1440p) |
+| Fast graphics card and screen | Ultra (120 FPS, 1440p) |
+
+If it doesn't run smoothly, lower **Resolution** first, then **Frame Rate**. Both change while you play. Entries marked
+"(restart)" need the game to be started again.
+
+## 4. Controls
+
+| Action | Keyboard and mouse |
+|---|---|
+| Move | W A S D |
+| A / B | K / J |
+| X (strong attack) | I or right mouse button |
+| Y (attack) | U or left mouse button |
+| L / R | Q / E |
+| ZL / ZR | 1 / 3 |
+| Left / right stick click | Left Shift / F or middle mouse button |
+| Plus / Minus | Enter / Backspace |
+| D-pad | Arrow keys |
+| Camera and aiming | Mouse (click in the window during a battle) |
+| Free the mouse | Ctrl+M or Esc |
+
+In menus a mouse click is A and a right click is B. Change the keys in **Controls > Configure Keyboard and Mouse**.
+
+Other keys: F7 changes the frame rate, F11 full screen, F12 takes a screenshot.
+
+Controllers work when you plug them in or pair them. Buttons follow the Switch's positions; for Xbox and PlayStation
+controllers you can switch to the printed letters in **Controls > Face Buttons**.
+
+## 5. Two to four players on one PC
+
+Two players use the game's own split screen: start it as in the original game. The keyboard and mouse are always
+player 1. Choose who has which controller in **Controls > Player 1-4 Controller**.
+
+Three and four players are experimental, with a quarter of the screen each. In missions with fewer heroes, other
+heroes you have unlocked join in.
+
+## 6. Online play (experimental)
+
+One PC runs the game (the host), and the others get its picture and send their controls. There is no server and no
+account.
+
+- **Host:** Game > Host Online Game. Pick a room name, a password and how many players sit at your PC. Give your
+  friends the password, and your address if they are not on your home network.
+- **Join:** Game > Join Online Game. Open rooms on your home network appear in the list; click one and type the
+  password. For a game over the internet, type the host's address. Addresses that worked are remembered.
+
+Things to know:
+
+- Everyone needs the same version of the port, each built from their own copy of the game.
+- Over the internet, the host's router has to pass on TCP port 38455. Only do this for people you trust, and close it
+  again afterwards. The port listens only while a room is open.
+- The connection is encrypted with the room's password, so use a long one. Guests can only send controls.
+- The host's PC and upload speed decide how well it runs: about 10 Mbit/s of upload for each guest PC.
+
+## 7. Archipelago
+
+1. Install [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) and the
+   [Age of Calamity world](https://github.com/DrPuffball/aoc-archipelago), version 0.9.104 or newer.
+2. Start the port and type the room's address, your slot name and the password in the window that opens. The client
+   connects, sets up this seed's save and starts the game.
+
+Each seed and slot has its own save, so your normal save is not touched. The options are explained in the Age of
+Calamity world's own setup guide. Frame rate is set in the port's Graphics menu, not in the client.

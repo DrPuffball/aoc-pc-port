@@ -1,0 +1,7 @@
+# documents only: never commit game data, keys, saves or anything a build makes
+*
+!*/
+!.gitignore
+!*.md
+!LICENSE
+!.github/ISSUE_TEMPLATE/*.yml
