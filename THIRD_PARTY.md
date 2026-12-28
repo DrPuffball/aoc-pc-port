@@ -15,10 +15,16 @@ The licence texts are in the download's `licenses` folder, `python`, and `app/na
 | Opus | BSD-3-Clause | sound |
 | zlib | zlib | decompression |
 | Vulkan Headers and Loader | Apache-2.0 / MIT | graphics |
+| NVIDIA DLSS Super Resolution (DLSS SDK) | NVIDIA RTX SDKs License: **not open source** | `nvngx_dlss.dll`, unmodified and signed by NVIDIA; NVIDIA's NGX library is also inside `aoc_dlss.dll` (our part: `app/native_port/dlss_bridge`). Used only on NVIDIA RTX cards |
 | AMD FidelityFX FSR 1 and CAS | MIT | output filters, `runtime/shaders/easu.frag`, `rcas.frag` and `cas.frag` |
 
 Copyright notices: FSR 1 and CAS (c) Advanced Micro Devices, Inc.; libvpx (c) The WebM project authors; Opus (c) Xiph.Org,
 Skype Limited, Octasic, Jean-Marc Valin and others; SDL (c) Sam Lantinga; libusb (c) its contributors.
+
+This software uses NVIDIA DLSS (NVIDIA RTX™). © NVIDIA Corporation. NVIDIA, GeForce RTX and NVIDIA RTX are trademarks or registered
+trademarks of NVIDIA Corporation. NVIDIA is not involved in this project and does not endorse it. Their terms apply to you too:
+`licenses/NVIDIA-RTX-SDKs-LICENSE.txt`. The third-party notices for the DLSS file are in
+`licenses/NVIDIA-DLSS-third-party-notices.txt`. Our GPL licence has an exception for DLSS: `LICENSE-DLSS-EXCEPTION.md`.
 
 ## Bundled tools the builder runs
 
@@ -44,4 +50,4 @@ If a source package is no longer available there, open an issue and we will prov
 
 ## Not included
 
-NVIDIA DLSS files, any emulator, and anything from the game.
+Any emulator, and anything from the game.

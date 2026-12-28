@@ -46,7 +46,7 @@ The full steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md). If something goes wrong,
 | Three and four players on one PC | **Experimental**: tested with pretend controllers only |
 | Online play for two to four | **Experimental**: tested between two copies on one PC, not yet between two PCs |
 | [Archipelago](https://archipelago.gg) randomizer | Working in the battles tested, with the [Age of Calamity world](https://github.com/DrPuffball/aoc-archipelago) |
-| NVIDIA DLSS | Not in this download (the menu entry is grey); NVIDIA's files are not included |
+| NVIDIA DLSS | Included, for GeForce RTX cards (Graphics > NVIDIA DLSS, off at first). Hidden on PCs that can't run it. Not used in split screen |
 | Ultrawide screens | Not supported yet; the picture is 16:9 |
 
 Measured on the test PC in five battles, one player: 3840x2160 at 60 FPS (59.8-59.9 on average), and 1920x1080 with a
@@ -69,5 +69,6 @@ Measured on the test PC in five battles, one player: 3840x2160 at 60 FPS (59.8-5
 ## Source code and licence
 
 The port's full source is inside the download, in `app/native_port`: the recompiler, the runtime, the renderer and
-the builder. It is licensed under the GNU General Public License, version 3 or later ([LICENSE](LICENSE)). That licence
+the builder. It is licensed under the GNU General Public License, version 3 or later ([LICENSE](LICENSE)), with an
+exception for NVIDIA DLSS ([LICENSE-DLSS-EXCEPTION.md](LICENSE-DLSS-EXCEPTION.md)). That licence
 covers this project's own work, not the game: Hyrule Warriors: Age of Calamity belongs to its owners.

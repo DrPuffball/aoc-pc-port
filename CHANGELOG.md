@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (early test version)
+
+- NVIDIA DLSS is included: Graphics > NVIDIA DLSS, from DLAA to Ultra Performance, changed while playing. The menu only shows on
+  PCs that can run it (GeForce RTX cards)
+- Help > About names NVIDIA DLSS and AMD FSR; NVIDIA's licence and notices are in the `licenses` folder
+
 ## 0.1.0 (early test version)
 
 First public version of the builder.

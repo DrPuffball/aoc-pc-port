@@ -41,7 +41,9 @@ Now does it in one go.
 
 **A and B are swapped.** Controls > Face Buttons switches between Nintendo positions and printed letters.
 
-**The NVIDIA DLSS menu is grey.** This download doesn't include NVIDIA's files.
+**There is no NVIDIA DLSS in the Graphics menu.** It only shows when the PC can run it: a GeForce RTX card with a recent
+driver. With an RTX card, update the NVIDIA driver first. `aocport.log` has a line starting with `dlss:` that gives the reason.
+Every card can use AMD FSR 1 instead (Graphics > Scaling Filter).
 
 **The game stops loading or a mission does not go on.** Several causes have been fixed, but please report it, with the
 mission's name, your frame rate and your resolution. Setting 30 FPS and trying again may help meanwhile.
