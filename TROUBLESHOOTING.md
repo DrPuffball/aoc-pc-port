@@ -39,6 +39,9 @@ Now does it in one go.
 
 **The camera or hero moves by itself.** Raise Controls > Stick Dead Zone.
 
+**Aiming drifts although the controller is still.** Controls > Calibrate Motion Controls (Gyro), with the controller lying flat on a
+table. If it says the controller moved, put it down again and press Retry.
+
 **A and B are swapped.** Controls > Face Buttons switches between Nintendo positions and printed letters.
 
 **There is no NVIDIA DLSS in the Graphics menu.** It only shows when the PC can run it: a GeForce RTX card with a recent
@@ -62,12 +65,15 @@ builder again with your game files.
 ## Online
 
 **The room does not appear in the list.** The list shows your home network and addresses you used before. Check that
-both PCs have the same version, and that Windows' firewall allows the port on private networks. Over the internet,
-type the host's address.
+both PCs have the same version, and that Windows' firewall allows the port on private networks. A friend's room over
+the internet is not in the list the first time: paste the invite code instead.
 
 **Friends can't connect over the internet.** In the host's room window press **Connect through Cloudflare**, wait until it says
 Ready, press **Copy Code** and send the new code. It is needed when the internet provider shares one public address between
 customers, as mobile internet and some home providers do, or when the router doesn't open the way in by itself.
+
+**The Cloudflare connection does not open.** The window says why. If the program could not be downloaded, check the internet connection
+and press the button again. The free service promises nothing: if it fails, try again a little later.
 
 **The code stopped working.** It belongs to one room: when the host closes the room or presses the button above, there is a new
 code. Copy it again.
@@ -84,7 +90,8 @@ Open an issue and include:
 - the builder's version (in its window title)
 - your graphics card, processor and amount of memory
 - what you did, in which mission, with which resolution and frame rate
-- the log: File > Open Log in the game, or the text of the builder's window
+- the log: File > Open Log in the game, or the text of the builder's window. For `AoC.Join.exe` it is `join.log` in
+  `%LOCALAPPDATA%\AoC Join`
 
 **Before you post a log,** read through it: it holds folder names, which often include your Windows user name, and the
 names of your controllers. Never post game files, keys, saves, or anything from the install folder except the log.

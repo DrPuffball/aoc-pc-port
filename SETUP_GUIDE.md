@@ -77,6 +77,9 @@ Other keys: F7 changes the frame rate, F11 full screen, F12 takes a screenshot.
 Controllers work when you plug them in or pair them. Buttons follow the Switch's positions; for Xbox and PlayStation
 controllers you can switch to the printed letters in **Controls > Face Buttons**.
 
+If aiming with the gyro drifts by itself, use **Controls > Calibrate Motion Controls (Gyro)**: lay the controllers flat on a
+table, press OK and leave them alone for 3 seconds. The port remembers the result for each controller.
+
 ## 5. Two to four players on one PC
 
 Two players use the game's own split screen: start it as in the original game. The keyboard and mouse are always
@@ -94,7 +97,8 @@ send the code to your friends.
 
 **Join, with the small program:** download `AoC.Join.exe` from the Releases page and start it. Paste the code, press **Join**.
 The host can also save it with **Game > Save Join Program for a Friend...** and send it: it is a single file.
-It needs no game files, builds nothing and updates itself when it starts.
+It needs no game files, builds nothing and updates itself when it starts. Windows may say the publisher is unknown, because it is
+not signed. It keeps its settings in `%LOCALAPPDATA%\AoC Join`.
 
 **Join, with the full port:** Game > Join Online Game, paste the code, press **Join**.
 
@@ -109,11 +113,12 @@ The host's window says who can reach the room:
 Things to know:
 
 - Everyone needs the same version.
-- The code contains the room's password: send it only to people you want in your game. A new room is a new code when you
-  change the password.
+- The code contains the room's password: send it only to people you want in your game. Copy and send it again each time you open a
+  room, because an old one may not work any more.
 - Guests can only send controls. The connection is encrypted with the password on its whole way, also through Cloudflare.
 - The host's upload speed decides how well it runs: about 10 Mbit/s for each guest PC.
-- In the join window's menu: Controls picks a controller for each player at that PC and changes the keyboard and mouse keys.
+- While joined, the **Controls** menu picks a controller for each player at that PC, changes the keyboard and mouse keys and
+  calibrates the gyro. **View** has the volume and full screen.
 - Multiplayer mode goes on by itself on the battle preparation screen. A friend who joins during a battle plays from the next one on.
 
 ## 7. Archipelago
@@ -141,5 +146,5 @@ already playing, **Update Available** appears in the menu bar instead.
   the port doesn't contact GitHub by itself.
 
 The port only downloads from this project's and the Age of Calamity world's pages on GitHub, and checks every file against
-the checksum GitHub gives. It sends nothing about you, your PC or your game files; like any download, GitHub sees your
+the checksum GitHub gives. `AoC.Join.exe` does the same for itself each time it starts. Neither sends anything about you, your PC or your game files; like any download, GitHub sees your
 internet address.

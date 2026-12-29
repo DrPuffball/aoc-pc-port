@@ -140,7 +140,11 @@ first function that only one of them calls.
 
 ## 11. Open questions
 
-- Uneven camera movement at the Sheikah Tower at high frame rates.
+- Uneven camera movement at the Sheikah Tower at high frame rates. Once, in a new game at 120 FPS or more, the camera circled the
+  tower and rose far above it. [guess] The end of a scene timer or camera path is stepped over.
+- A lake drawn black in one battle, after DLSS was switched from Balanced to Performance while playing. Cause unknown.
+- The view of an online guest feels closer than in single player: the camera shape for half a screen may still be in use [guess].
+- Hearts, the character hint and map arrows of an online guest can jump to the wrong place for a moment.
 - Correct motion of characters for DLSS (only camera motion is known to it).
 - Ultrawide pictures: the HUD and menus are made for 16:9.
 - AMD and Intel graphics cards and PCs with less than 32 GB of memory are untested. Online play worked between two homes

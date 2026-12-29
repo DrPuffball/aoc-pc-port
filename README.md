@@ -4,7 +4,7 @@ An app for Windows that turns **your own copy** of Hyrule Warriors: Age of Calam
 program: no emulator, any resolution up to 4K, up to 240 FPS.
 
 **This project contains no game files, no keys and no copyrighted material from the game.** You supply the game
-files and your keys. The app reads them on your PC, builds the port on your PC, and sends nothing anywhere. We can't
+files and your keys. The app reads them on your PC, builds the port on your PC, and sends them nowhere. We can't
 help with getting game files or keys; please don't ask for them or share them here. Don't share what the app builds
 either: it contains code made from your copy of the game.
 
@@ -15,7 +15,12 @@ This is a fan project. It is not made, endorsed or supported by Nintendo or Koei
 Nearly all testing was done on **one PC** (Windows 11, NVIDIA RTX 4060 Ti, 32 GB of memory). Other PCs, AMD and Intel
 graphics cards included, are untested. Expect bugs, back up saves you care about, and please report what you find.
 
-## What you need
+## Only joining a friend's game?
+
+Then you don't need any of the files below. Download **`AoC.Join.exe`** from the Releases page, start it and paste the invite code
+your friend sent you. It is one small file, needs no account, and updates itself. More in the [setup guide](SETUP_GUIDE.md#6-online-play-experimental).
+
+## What you need to build the port
 
 - Windows 10 or 11, 64-bit
 - A graphics card with Vulkan 1.3 (NVIDIA GTX 900 series, AMD RX 400 series, or newer) and a current driver
@@ -40,7 +45,7 @@ The full steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md). If something goes wrong,
 | Resolution from 1280x720 to 5120x2880, changed while playing | Working; 3840x2160 is the highest one tested |
 | 30 to 240 FPS at normal game speed | Working; story cutscenes and movies stay at 30 as in the original |
 | Keyboard and mouse, with mouse camera and mouse aiming | Working |
-| Controllers: Switch, Switch 2, Xbox, PlayStation, with gyro where the controller has it | Switch Pro and Switch 2 tested; the others should work |
+| Controllers: Switch, Switch 2, Xbox, PlayStation, with gyro where the controller has it | Switch Pro and Switch 2 tested; the others should work. Gyro calibration is new in 0.1.3 and tested with a pretend controller only |
 | DLC | Working; without DLC the app builds the game without it |
 | Two players on one PC | Working |
 | Three and four players on one PC | **Experimental**: tested with pretend controllers only |
@@ -62,7 +67,7 @@ Measured on the test PC in five battles, one player: 3840x2160 at 60 FPS (59.8-5
 - A lake looked black instead of blue in one battle with DLSS on. The cause is not known yet.
 - Online, for the player who joins: the camera feels closer than in single player, and the picture is 1280x720. Hearts,
   hints and map arrows can still jump to the wrong place for a moment.
-- Windows may warn about an unknown publisher, because the app is not signed.
+- Windows may warn about an unknown publisher, because the programs are not signed.
 
 ## Documents
 
