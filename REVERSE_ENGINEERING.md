@@ -25,6 +25,7 @@ The console's own support modules (`sdk`, `subsdk0`, `rtld`) are not used.
 | File | What it does |
 |---|---|
 | `tools/builder/builder_app.py`, `nxextract.py` | the builder window; reading the player's packages with the player's keys |
+| `tools/builder/updater.py`, `runtime/update.cpp` | updates: the check at start, downloads, the new build, going back when it fails |
 | `build_port.py` | the build: recompile, compile, prepare shaders, write the settings file |
 | `recomp/nso.py`, `a64c.py`, `build.py` | program loader, instruction translator, function discovery and output |
 | `recomp/fps_patch.py` | the places in the game's code that are changed: frame timing and fixes |
@@ -44,6 +45,10 @@ The console's own support modules (`sdk`, `subsdk0`, `rtld`) are not used.
 - `switch` tables are recovered from the compiler's usual pattern, with the bound taken from the comparison before it.
 - Fused multiply-add must stay fused, and the C compiler must not fuse anything else (`-ffp-contract=off`), or physics drift.
 - Game memory sits at a fixed place in a large reserved range, so a game address plus a constant is a PC address.
+
+- The Archipelago game mod is built into the code. The port keeps a stamp of it in unused space at `0x277B400`: "AOCMOD1",
+  a 16-byte code of the mod's changes, and the addresses the port changes its own way (mod changes there are left out). The
+  Archipelago client reads it from the running game to see whether port and client belong together [confirmed].
 
 ## 4. Memory
 

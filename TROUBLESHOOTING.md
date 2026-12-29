@@ -48,6 +48,17 @@ Every card can use AMD FSR 1 instead (Graphics > Scaling Filter).
 **The game stops loading or a mission does not go on.** Several causes have been fixed, but please report it, with the
 mission's name, your frame rate and your resolution. Setting 30 FPS and trying again may help meanwhile.
 
+## Updates
+
+**"GitHub could not be reached."** Check the internet connection, and that a firewall doesn't block Python (`updater\python` in the
+install folder). You can always download the newest builder and run it with the same install folder instead.
+
+**"The new version could not be built".** Your old version was put back and still works. `update_log.txt` in the `port` folder
+shows the reason; please report it.
+
+**"The game files from the first build are missing".** An update needs the `game` folder inside the install folder. Run the
+builder again with your game files.
+
 ## Online
 
 **The room does not appear in the list.** The list shows your home network and addresses you used before. Check that

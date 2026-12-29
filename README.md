@@ -47,6 +47,7 @@ The full steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md). If something goes wrong,
 | Online play for two to four | **Experimental**: tested between two copies on one PC, not yet between two PCs |
 | [Archipelago](https://archipelago.gg) randomizer | Working in the battles tested, with the [Age of Calamity world](https://github.com/DrPuffball/aoc-archipelago) |
 | NVIDIA DLSS | Included, for GeForce RTX cards (Graphics > NVIDIA DLSS, off at first). Hidden on PCs that can't run it. Not used in split screen |
+| Updates from inside the port, for the port and the Archipelago world | New in 0.1.2 ([how it works](SETUP_GUIDE.md#8-updates)) |
 | Ultrawide screens | Not supported yet; the picture is 16:9 |
 
 Measured on the test PC in five battles, one player: 3840x2160 at 60 FPS (59.8-59.9 on average), and 1920x1080 with a
@@ -60,7 +61,7 @@ Measured on the test PC in five battles, one player: 3840x2160 at 60 FPS (59.8-5
 
 ## Documents
 
-- [SETUP_GUIDE.md](SETUP_GUIDE.md): building, first start, settings, controls, multiplayer, Archipelago
+- [SETUP_GUIDE.md](SETUP_GUIDE.md): building, first start, settings, controls, multiplayer, Archipelago, updates
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md): common problems and how to report one
 - [REVERSE_ENGINEERING.md](REVERSE_ENGINEERING.md): how the port works and what is known about the game's code
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version

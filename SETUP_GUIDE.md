@@ -31,9 +31,8 @@ inside the install folder.
 
 **No DLC?** Leave those rows empty. The game is built without it. To add DLC later, choose the files and build again.
 
-**Updating to a newer builder:** build into the same install folder. Your saves and settings stay, and it takes only a
-few minutes. Copy the `saves` folder somewhere safe first
-(in the game: File > Open Save Folder shows where it is).
+**Updates:** the port updates itself, see [section 8](#8-updates). From version 0.1.0 or 0.1.1, run the newest builder once
+with the same files and the same install folder. Your saves and settings stay.
 
 **Moving to another PC or graphics card:** build again there. The port is made for the PC it was built on.
 
@@ -112,3 +111,21 @@ Things to know:
 
 Each seed and slot has its own save, so your normal save is not touched. The options are explained in the Age of
 Calamity world's own setup guide. Frame rate is set in the port's Graphics menu, not in the client.
+
+## 8. Updates
+
+When the port starts, it asks GitHub whether there is a newer version of the port, and of the Age of Calamity world if you
+have that in Archipelago. If there is one, a window asks what to do: update now, later, or skip this version. If you are
+already playing, **Update Available** appears in the menu bar instead.
+
+- An update downloads what changed and builds only the changed parts, usually in a few minutes. You don't need the builder or
+  your game files again, but keep the `game` and `updater` folders inside the install folder.
+- Your saves and settings stay. If the new version can't be built, the old one is put back.
+- For a new Archipelago world, close the Archipelago windows when the updater asks. The old world is kept in `updater\backup`.
+  In the middle of a game with friends you can also wait until it is over.
+- **Help > Check for Updates** asks at any time. **Help > Check for Updates at Start** turns the question at start off; then
+  the port doesn't contact GitHub by itself.
+
+The port only downloads from this project's and the Age of Calamity world's pages on GitHub, and checks every file against
+the checksum GitHub gives. It sends nothing about you, your PC or your game files; like any download, GitHub sees your
+internet address.
