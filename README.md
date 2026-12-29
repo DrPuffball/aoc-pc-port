@@ -44,7 +44,8 @@ The full steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md). If something goes wrong,
 | DLC | Working; without DLC the app builds the game without it |
 | Two players on one PC | Working |
 | Three and four players on one PC | **Experimental**: tested with pretend controllers only |
-| Online play for two to four | **Experimental**: played for the first time between two homes over the internet on 2026-12-28, two players, with an Archipelago game running on the host. Playable, with picture faults (see below) and an address that not every home can offer (see [Troubleshooting](TROUBLESHOOTING.md#online)). Three and four players online: tested on one PC only |
+| Online play for two to four | **Experimental**: one code to join, no account. Played between two homes on 2026-12-28 with 0.1.2 (two players, with Archipelago on the host); the new connection and the join program in 0.1.3 were tested on one PC, through the internet. Three and four players online: tested on one PC only |
+| Joining with a small program instead of the full port (`AoC.Join.exe`) | New in 0.1.3; updates itself |
 | [Archipelago](https://archipelago.gg) randomizer | Working in the battles tested, with the [Age of Calamity world](https://github.com/DrPuffball/aoc-archipelago) |
 | NVIDIA DLSS | Included, for GeForce RTX cards (Graphics > NVIDIA DLSS, off at first). Hidden on PCs that can't run it. Not used in split screen |
 | Updates from inside the port, for the port and the Archipelago world | New in 0.1.2 ([how it works](SETUP_GUIDE.md#8-updates)) |
@@ -59,10 +60,8 @@ Measured on the test PC in five battles, one player: 3840x2160 at 60 FPS (59.8-5
 - The Sheikah Tower camera can go wrong at high frame rates: in one new game it spun around the tower and rose far above
   it before the map opened. The game went on normally afterwards.
 - A lake looked black instead of blue in one battle with DLSS on. The cause is not known yet.
-- Online, for the player who joins: the picture can stretch or show both players' halves for a moment, mostly between
-  cutscenes and play and during strong attacks; hearts, hints and map arrows can jump to the wrong place; another hero's
-  portrait can stay dark; the camera feels closer than in single player; the picture is 1280x720.
-- Online, for the player who joins: the mouse can't turn the camera yet, and the window has no menu for the controls.
+- Online, for the player who joins: the camera feels closer than in single player, and the picture is 1280x720. Hearts,
+  hints and map arrows can still jump to the wrong place for a moment.
 - Windows may warn about an unknown publisher, because the app is not signed.
 
 ## Documents

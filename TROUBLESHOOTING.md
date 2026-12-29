@@ -65,10 +65,15 @@ builder again with your game files.
 both PCs have the same version, and that Windows' firewall allows the port on private networks. Over the internet,
 type the host's address.
 
-**Friends can't connect over the internet.** The host's router has to pass on TCP port 38455 to the host's PC. This can't
-work when the internet provider shares one public address between customers, as mobile internet and some home providers do:
-if the internet address in your router's status page is not the one websites see, nobody can reach you directly. Then let
-someone else host, or use a tunnel or private network program you both trust. An easier way to connect is being worked on.
+**Friends can't connect over the internet.** In the host's room window press **Connect through Cloudflare**, wait until it says
+Ready, press **Copy Code** and send the new code. It is needed when the internet provider shares one public address between
+customers, as mobile internet and some home providers do, or when the router doesn't open the way in by itself.
+
+**The code stopped working.** It belongs to one room: when the host closes the room or presses the button above, there is a new
+code. Copy it again.
+
+**"You and the host have different versions."** Update the port (Help > Check for Updates) and start `AoC.Join.exe` again: it
+updates itself when it starts.
 
 **Wrong password too often.** After ten wrong tries in a row the room lets nobody else in. Close it and open it again.
 

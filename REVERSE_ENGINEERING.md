@@ -35,7 +35,8 @@ The console's own support modules (`sdk`, `subsdk0`, `rtld`) are not used.
 | `runtime/nvn_*.cpp`, `renderer.cpp`, `vk.cpp`, `post.cpp` | NVN recorded and drawn with Vulkan; output filters |
 | `runtime/framerate.cpp` | frame pacing and everything that keeps game speed real |
 | `runtime/movie.cpp`, `audio_out.cpp` | VP9 movies and sound |
-| `runtime/online.cpp`, `online_rooms.cpp` | online play |
+| `runtime/online.cpp`, `online_rooms.cpp`, `online_net.cpp` | online play: picture and sound, rooms, ways to connect |
+| `join_app/` | AoC Join: the join window alone, without game code |
 | `shadertool/` | translates the game's shaders to SPIR-V (uses Eden's shader recompiler) |
 
 ## 3. The recompiler
@@ -112,10 +113,21 @@ first function that only one of them calls.
   before the battle, and moved along when the mission script moves player 1.
 - Online: only the host runs the game. Guests get VP8 video and Opus sound over one encrypted connection
   (PBKDF2, AES-256-GCM) and send their controls. Rooms on a home network are found by a UDP question on port 38455.
+- An invite code holds the password and every address the host can be reached at (home network, public address if the router opened
+  the port by UPnP, Cloudflare address), with a checksum. The guest tries them all. Many providers share one public address between
+  homes; then only the Cloudflare way works. It uses Cloudflare's own program as a local tunnel, and the game's encryption stays on
+  inside it. A new tunnel name is known to public name servers after some 6 s but to a home router only much later, so the port asks
+  the public ones itself and still checks the certificate.
+- Which picture a guest gets depends on the mission state (low byte at +0xB0 of the mission flow object) [confirmed]: 1 = the battle
+  runs (own view), 97 = pause menu (shared picture). Before 0.1.3 a bright effect over the whole screen could pass for the menu.
+- Multiplayer mode is one byte at main+0x2783785. The preparation screen sets it by itself when its "look at the controllers" step
+  (+0x140 of the screen object) finds two controllers [confirmed]. The port starts that step when an online player is there.
+- The zoomed small map draws a larger picture cut to the same place, and the marks of both players' maps can come in one batch.
 
 ## 9. Controls
 
 - Motion goes through the game's own six-axis input, as on the console.
+  The rest value of each gyro can be measured (Controls > Calibrate Motion Controls) and is taken off every reading.
 - The mouse turns the camera directly instead of acting as a stick; when an aiming sight is active it moves the sight.
 - A unit's running move is behind the pointer at +0x1B8: +0x40 is the move, +0x42 its kind. Impa's two steered attacks are
   kinds 3 and 0x13 [confirmed].
@@ -131,6 +143,5 @@ first function that only one of them calls.
 - Uneven camera movement at the Sheikah Tower at high frame rates.
 - Correct motion of characters for DLSS (only camera motion is known to it).
 - Ultrawide pictures: the HUD and menus are made for 16:9.
-- AMD and Intel graphics cards and PCs with less than 32 GB of memory are untested. Online play worked between two homes once
-  (2026-12-28, two players); its picture faults are listed in the README. A likely cause of one: a bright effect that covers the
-  screen for more than six frames is taken for the pause menu, so the guest gets the whole split picture.
+- AMD and Intel graphics cards and PCs with less than 32 GB of memory are untested. Online play worked between two homes
+  once (2026-12-28, two players, version 0.1.2).

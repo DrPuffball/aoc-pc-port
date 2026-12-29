@@ -58,14 +58,15 @@ If it doesn't run smoothly, lower **Resolution** first, then **Frame Rate**. Bot
 | Action | Keyboard and mouse |
 |---|---|
 | Move | W A S D |
-| A / B | K / J |
+| A / B | C or mouse button 4 / Space |
 | X (strong attack) | I or right mouse button |
 | Y (attack) | U or left mouse button |
 | L / R | Q / E |
-| ZL / ZR | 1 / 3 |
-| Left / right stick click | Left Shift / F or middle mouse button |
-| Plus / Minus | Enter / Backspace |
-| D-pad | Arrow keys |
+| ZL / ZR | Left Shift / R |
+| Left / right stick click | Z / F or middle mouse button |
+| Plus / Minus | 2 / 1 |
+| D-pad up / down | Mouse wheel up / down |
+| D-pad left / right | 3 / 4 |
 | Camera and aiming | Mouse (click in the window during a battle) |
 | Free the mouse | Ctrl+M or Esc |
 
@@ -86,21 +87,34 @@ heroes you have unlocked join in.
 
 ## 6. Online play (experimental)
 
-One PC runs the game (the host), and the others get its picture and send their controls. There is no server and no
-account.
+One PC runs the game (the host). The others get its picture and sound and send their controls. Nobody needs an account.
 
-- **Host:** Game > Host Online Game. Pick a room name, a password and how many players sit at your PC. Give your
-  friends the password, and your address if they are not on your home network.
-- **Join:** Game > Join Online Game. Open rooms on your home network appear in the list; click one and type the
-  password. For a game over the internet, type the host's address. Addresses that worked are remembered.
+**Host:** Game > Host Online Game. Pick a room name, a password and how many players sit at your PC. Press **Copy Code** and
+send the code to your friends.
+
+**Join, with the small program:** download `AoC.Join.exe` from the Releases page and start it. Paste the code, press **Join**.
+The host can also save it with **Game > Save Join Program for a Friend...** and send it: it is a single file.
+It needs no game files, builds nothing and updates itself when it starts.
+
+**Join, with the full port:** Game > Join Online Game, paste the code, press **Join**.
+
+The host's window says who can reach the room:
+
+- *Ready: friends can join directly* - nothing else to do.
+- *For friends elsewhere, press the button below* - your router or internet provider keeps friends out. Press **Connect
+  through Cloudflare** and copy the code again. The first time, this gets Cloudflare's own connection program (about 55 MB,
+  from their release page, signature checked). It makes a free, temporary address without an account; it is gone when you
+  close the room. Cloudflare makes this free service for testing and promises nothing about how well it runs.
 
 Things to know:
 
-- Everyone needs the same version of the port, each built from their own copy of the game.
-- Over the internet, the host's router has to pass on TCP port 38455. Only do this for people you trust, and close it
-  again afterwards. The port listens only while a room is open.
-- The connection is encrypted with the room's password, so use a long one. Guests can only send controls.
-- The host's PC and upload speed decide how well it runs: about 10 Mbit/s of upload for each guest PC.
+- Everyone needs the same version.
+- The code contains the room's password: send it only to people you want in your game. A new room is a new code when you
+  change the password.
+- Guests can only send controls. The connection is encrypted with the password on its whole way, also through Cloudflare.
+- The host's upload speed decides how well it runs: about 10 Mbit/s for each guest PC.
+- In the join window's menu: Controls picks a controller for each player at that PC and changes the keyboard and mouse keys.
+- Multiplayer mode goes on by itself on the battle preparation screen. A friend who joins during a battle plays from the next one on.
 
 ## 7. Archipelago
 

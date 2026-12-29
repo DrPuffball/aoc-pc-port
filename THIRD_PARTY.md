@@ -26,6 +26,12 @@ trademarks of NVIDIA Corporation. NVIDIA is not involved in this project and doe
 `licenses/NVIDIA-RTX-SDKs-LICENSE.txt`. The third-party notices for the DLSS file are in
 `licenses/NVIDIA-DLSS-third-party-notices.txt`. Our GPL licence has an exception for DLSS: `LICENSE-DLSS-EXCEPTION.md`.
 
+`AoC.Join.exe` (the program for people who only join) uses SDL, libusb, libvpx and Opus from the list above; Help > About and Licences
+shows their texts. Its source is `app/native_port/join_app` and `app/native_port/runtime`.
+
+Not included, and only downloaded when a host presses **Connect through Cloudflare**: cloudflared (Apache-2.0), from Cloudflare's own release
+page. Cloudflare's terms apply to that connection. This project has no tie to Cloudflare.
+
 ## Bundled tools the builder runs
 
 | Software | Licence |

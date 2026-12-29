@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.1.3 (early test version)
+
+- Online play needs one invite code instead of an address: the host presses Copy Code, friends paste it and press Join
+- The host's window opens the way in at the router by itself where the router allows it, and says plainly whether friends
+  elsewhere can reach you. Where it can't work (shared addresses, mobile internet), one button connects the room through
+  Cloudflare's free service: no account for anyone, and nothing is downloaded or used before the host presses it
+- Game > Save Join Program for a Friend: saves that small program (below) where you want it, ready to send
+- New small program for friends who only join: `AoC.Join.exe`. One file, no game files, nothing to build, and it keeps
+  itself up to date
+- People who join have their own menu: a controller for each player at their PC, keyboard and mouse with keys to change,
+  mouse camera, volume, full screen
+- With online players connected, multiplayer mode goes on by itself on the battle preparation screen
+- Fixed online: both halves on one screen and stretched pictures around the pause menu and during bright attacks
+- Fixed in multiplayer: map, markers and arrows in the wrong place when the small map was zoomed in
+- The mouse camera works for people who join
+- Everyone in an online game needs 0.1.3 or newer
+- Controls > Calibrate Motion Controls (Gyro): lay the controllers on a table, and the port measures and removes their drift. Also in the
+  join window
+- New default keys for keyboard and mouse (see the setup guide). Keys you changed yourself stay
+- The mouse wheel also works as D-pad up and down in menus and on the map
+
 ## 0.1.2 (early test version)
 
 - The port updates itself: it asks GitHub at start for a newer port and a newer Age of Calamity world for Archipelago, and
