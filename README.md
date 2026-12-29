@@ -1,7 +1,7 @@
 # Age of Calamity PC Port - Builder (early test version)
 
 An app for Windows that turns **your own copy** of Hyrule Warriors: Age of Calamity (version 1.4.1) into a native PC
-program: no emulator, any resolution up to 5K, up to 240 FPS at normal game speed.
+program: no emulator, any resolution up to 4K, up to 240 FPS.
 
 **This project contains no game files, no keys and no copyrighted material from the game.** You supply the game
 files and your keys. The app reads them on your PC, builds the port on your PC, and sends nothing anywhere. We can't
