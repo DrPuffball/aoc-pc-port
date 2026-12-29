@@ -131,4 +131,6 @@ first function that only one of them calls.
 - Uneven camera movement at the Sheikah Tower at high frame rates.
 - Correct motion of characters for DLSS (only camera motion is known to it).
 - Ultrawide pictures: the HUD and menus are made for 16:9.
-- AMD and Intel graphics cards, PCs with less than 32 GB of memory, and online play between two PCs are untested.
+- AMD and Intel graphics cards and PCs with less than 32 GB of memory are untested. Online play worked between two homes once
+  (2026-12-28, two players); its picture faults are listed in the README. A likely cause of one: a bright effect that covers the
+  screen for more than six frames is taken for the pause menu, so the guest gets the whole split picture.

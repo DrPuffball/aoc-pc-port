@@ -65,7 +65,10 @@ builder again with your game files.
 both PCs have the same version, and that Windows' firewall allows the port on private networks. Over the internet,
 type the host's address.
 
-**Friends can't connect over the internet.** The host's router has to pass on TCP port 38455 to the host's PC.
+**Friends can't connect over the internet.** The host's router has to pass on TCP port 38455 to the host's PC. This can't
+work when the internet provider shares one public address between customers, as mobile internet and some home providers do:
+if the internet address in your router's status page is not the one websites see, nobody can reach you directly. Then let
+someone else host, or use a tunnel or private network program you both trust. An easier way to connect is being worked on.
 
 **Wrong password too often.** After ten wrong tries in a row the room lets nobody else in. Close it and open it again.
 
