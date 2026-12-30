@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.5 (early test version)
+
+- Mods work together better. Several mods that bring an archive of their own no longer push each other out, and when two mods change the same
+  file, the port combines them where it can: different pictures of one texture file, different rows or texts of one table, different objects of
+  one list. Only where both change the very same piece does the higher mod in the list win
+- Mods made for an older version of the game no longer bring back old versions of files they never meant to change
+- The extra memory the port gives the game is now always on, so its switch is gone from the Game menu. A PC that is short of memory gets the
+  normal amount by itself
+- Archipelago missions with very many kinds of enemies and allies no longer freeze at the end of the loading screen: the game's memory for
+  textures is 1 GB bigger than on the console
+- About 2 GB less video memory used at the same picture quality
+- Mod archives with leftovers of other systems in them (`__MACOSX`, `.DS_Store`) are added cleanly
+
 ## 0.1.4 (early test version)
 
 - New start window: all your saves in one list with when each was last played. Pick one, rename it, import one, start a new one or remove one

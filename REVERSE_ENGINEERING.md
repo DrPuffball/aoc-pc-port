@@ -63,6 +63,12 @@ The console's own support modules (`sdk`, `subsdk0`, `rtld`) are not used.
 - The graphics pools are fixed too: 1.5 GB for render targets, 215 MB for buffers, 101 MB for other data. They fit the
   original 1440x810 picture. Above that, loading stops without an error message. The port reports the original size for
   larger render targets, and gives the buffer pool more room [confirmed].
+- The 1.5 GB pool holds the textures too. A normal mission has about 27 kinds of units; with enemies and allies randomized it can have 60 to
+  89. The pool is then full, two textures can't be made, and the level never starts. No heap reports a failure. The port makes this pool
+  1 GB bigger; about 1.5 GB of it was used in the heaviest missions tried [confirmed].
+- The pool sizes are also in the table of heap sizes (heap 9 at `0x2B63550`), which is read only at start-up [confirmed].
+- Of the texture pool, the graphics card itself reads only 330 to 400 MB (vertices and constants). The port gives just those parts video
+  memory, 4 MB at a time, which saves about 2 GB.
 - The heap for texture uploads is only 48 MB (size at `0x8AF578`). See section 7.
 
 ## 5. Graphics

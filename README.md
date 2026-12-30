@@ -69,7 +69,8 @@ Measured on the test PC in five battles, one player: 3840x2160 at 60 FPS (59.8-5
 - A lake looked black instead of blue in one battle with DLSS on. The cause is not known yet.
 - Online, for the player who joins: a hint or map arrow can still be in the wrong place for a moment.
 - With three or four players, the white flash of Zelda's slate attack also shows for a moment on one other player's part of the screen.
-- Mods are new in 0.1.4 and were tested with small test mods only, not yet with mods other people made.
+- Mods are new. Two mods other people made for the Switch game (a texture change and other button pictures) were tested together; many kinds of
+  mods have not been tried yet.
 - Windows may warn about an unknown publisher, because the programs are not signed.
 
 ## Documents

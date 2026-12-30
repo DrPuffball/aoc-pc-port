@@ -25,7 +25,8 @@ same for everybody.
 Start window > **Mods...** (in the running game: File > Mods..., changes then count from the next start).
 
 - **Add...** takes a mod's .zip (on Windows 11 also .7z and .rar), **Add Folder...** an unpacked one. Mods for the Switch game work too, see below.
-- The tick turns a mod on or off. When two mods change the same thing, the higher one in the list wins (Move Up / Move Down).
+- The tick turns a mod on or off. Mods that change different things in the same file are combined; where two
+  change the very same thing, the higher one in the list wins (Move Up / Move Down).
 - The text below the list says what a mod changes, and which other mod changes the same files.
 - **Remove** moves the mod to the folder `mods\.removed`; nothing is deleted.
 - Some mods bring **their own program** (`plugin.dll`). It runs with the same rights as any program you start, so the port asks first and runs only
@@ -177,11 +178,31 @@ Add them as they were made. The port finds the game's folders in any of the usua
 
 | Part of the Switch mod | In the port |
 |---|---|
-| `romfs`: replaced files, changed `.rdb` lists, own archives, LinkData | used as they are; lists and tables of several mods are joined |
+| `romfs`: replaced files, changed `.rdb` lists, own archives, LinkData | replaced files are used as they are; lists, tables and mods' own archives are joined (see "Several mods together") |
 | `exefs/*.ips`, `*.pchtxt`: patches of the program | **translated** on the player's PC at the next start (once, up to a minute) |
 | `exefs/main`: a whole changed program | compared with the original; the differences are translated |
 | `exefs/subsdk*`: a program of its own for the Switch | can't be used; needs to be made again as a `plugin.dll` |
 | Cheat files, patches for another version than 1.4.1 | not used |
+
+### Several mods together (from 0.1.5)
+
+The port compares every mod with the player's own game files and joins what each one really changed:
+
+| Two mods change | Result |
+|---|---|
+| different files, also both with an archive of their own (even both `.bin9`) | both count: files are taken out of the mods' archives, archive numbers can't clash |
+| the same texture file (G1T, same number of textures) | combined texture by texture |
+| the same object list (`_DOK`) | combined object by object; added objects of both are kept |
+| the same LinkData table | combined value by value or text by text; rows added at the end by one of them are kept |
+| the same screen layout, same size | combined value by value |
+| the same model, sound, animation, or any file whose shape does not match | the higher mod's file counts as a whole |
+| the same value, texture, text or object | the higher mod wins |
+
+- A list (`.rdb`) made for an older game version is safe: entries that only point back to an older copy of a file are left out.
+- Two mods that both add rows to the same table, or both take the same new file number, can't be told apart: the higher one counts. Pick unusual
+  file numbers for new files.
+- `port\aocport.log` says for each file what was combined, left out or could not be combined (lines beginning with `mods:`).
+- Prefer loose files and `LinkData2/<n>.bin` over whole archives and lists: smaller, and always joined.
 
 Patches at places the port changes itself (above all frame rate patches: the port has its own) are left out; the Mods window tells how many. Translating needs the
 `updater` folder the builder leaves next to the port. The details are in `aocport.log` (lines with `mods:`).
