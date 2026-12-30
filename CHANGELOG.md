@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.1.4 (early test version)
+
+- New start window: all your saves in one list with when each was last played. Pick one, rename it, import one, start a new one or remove one
+  (a removed save is kept in `saves\backups`). **Play Vanilla** starts the normal game; **Play Archipelago** opens the fields for a
+  multiworld game. Archipelago runs stand in the same list and remember their server and slot
+- **Mods**: the start window has a Mods list. Add a .zip or a folder, tick what you want, put mods in order. Mods made for the Switch game work
+  too: replaced files as they are, patches of the program are translated on your PC. Mods that change the same archive no longer undo each other.
+  Mods can bring a program part of their own, which runs only after you allow it. For making mods: `MODDING.md`
+- An existing save, for example from an emulator, can be brought into an Archipelago run
+- File > Choose Another Save goes back to that window. Closing the window no longer starts the game
+- Split screen and online: the camera is as far away and sees as much as in single player, for all four players. It was closer before
+- Online: the picture adapts to the host's connection, from 1280x720 up to 2560x1440. On a slow connection it no longer crawls at the start
+- Players 3 and 4: special attacks work and stay on their own part of the screen, Zelda's slate attack included
+- Changing the resolution or DLSS while the game is paused no longer turns the picture behind the menu black
+- Online: a player can leave and come back in the middle of a battle. Their hero is free as soon as they are gone (the computer plays it,
+  anybody can change to it), and whoever joins gets their old hero, or another one nobody is playing. Before, the battle paused and the
+  picture fell apart
+- Online: aiming with Link's bow keeps its sight together in the middle of the picture. It jumped up and down and came apart before
+- Online: hearts, the map, the KO counter and button hints no longer jump to another place for a moment
+- Online: every PC gets its own sound. You hear the fight around your own hero, not the other player's far away. Music, dialogue and
+  announcements stay the same for everybody
+- Online: the picture frame of Zelda's special attack with the Sheikah Slate fits the screen of the player who joined
+- Online: names of picked-up items, the boss bar and the "Captured!" note stay in their places
+
 ## 0.1.3 (early test version)
 
 - Online play needs one invite code instead of an address: the host presses Copy Code, friends paste it and press Join

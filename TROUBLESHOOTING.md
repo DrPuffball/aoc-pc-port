@@ -31,6 +31,9 @@ or AMD RX 400 series can't run it. On a laptop with two graphics chips, pick the
 **It stutters in the first minutes.** Shaders are still being prepared. Game > Shader Cache > Build All Known Shaders
 Now does it in one go.
 
+**The game stops or looks wrong since a mod was added:** start window > Mods..., take the ticks away, then add the mods back one at a time.
+`aocport.log` says which mod changed what (lines with `mods:`).
+
 ## Playing
 
 **It runs slowly.** Lower Graphics > Resolution, then the frame rate. Two or more players need much more power.

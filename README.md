@@ -49,10 +49,12 @@ The full steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md). If something goes wrong,
 | DLC | Working; without DLC the app builds the game without it |
 | Two players on one PC | Working |
 | Three and four players on one PC | **Experimental**: tested with pretend controllers only |
-| Online play for two to four | **Experimental**: one code to join, no account. Played between two homes on 2026-12-28 with 0.1.2 (two players, with Archipelago on the host); the new connection and the join program in 0.1.3 were tested on one PC, through the internet. Three and four players online: tested on one PC only |
+| Online play for two to four | **Experimental**: one code to join, no account. Played between two homes on 2026-12-28 with 0.1.2 (two players, with Archipelago on the host); the new connection and the join program in 0.1.3 were tested on one PC, through the internet. Leaving and coming back, and a sound of its own for each PC (0.1.4), were tested on one PC only, like three and four players online |
 | Joining with a small program instead of the full port (`AoC.Join.exe`) | New in 0.1.3; updates itself |
 | [Archipelago](https://archipelago.gg) randomizer | Working in the battles tested, with the [Age of Calamity world](https://github.com/DrPuffball/aoc-archipelago) |
 | NVIDIA DLSS | Included, for GeForce RTX cards (Graphics > NVIDIA DLSS, off at first). Hidden on PCs that can't run it. Not used in split screen |
+| Several saves: pick, import, rename, last played | New in 0.1.4 ([how it works](SETUP_GUIDE.md#3-first-start)) |
+| Mods, made for the port or for the Switch game, with on / off and order | New in 0.1.4 ([for players and mod makers](MODDING.md)) |
 | Updates from inside the port, for the port and the Archipelago world | New in 0.1.2 ([how it works](SETUP_GUIDE.md#8-updates)) |
 | Ultrawide screens | Not supported yet; the picture is 16:9 |
 
@@ -65,14 +67,16 @@ Measured on the test PC in five battles, one player: 3840x2160 at 60 FPS (59.8-5
 - The Sheikah Tower camera can go wrong at high frame rates: in one new game it spun around the tower and rose far above
   it before the map opened. The game went on normally afterwards.
 - A lake looked black instead of blue in one battle with DLSS on. The cause is not known yet.
-- Online, for the player who joins: the camera feels closer than in single player, and the picture is 1280x720. Hearts,
-  hints and map arrows can still jump to the wrong place for a moment.
+- Online, for the player who joins: a hint or map arrow can still be in the wrong place for a moment.
+- With three or four players, the white flash of Zelda's slate attack also shows for a moment on one other player's part of the screen.
+- Mods are new in 0.1.4 and were tested with small test mods only, not yet with mods other people made.
 - Windows may warn about an unknown publisher, because the programs are not signed.
 
 ## Documents
 
 - [SETUP_GUIDE.md](SETUP_GUIDE.md): building, first start, settings, controls, multiplayer, Archipelago, updates
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md): common problems and how to report one
+- [MODDING.md](MODDING.md): using mods and making them, with a tool, an example and everything an AI assistant needs to start
 - [REVERSE_ENGINEERING.md](REVERSE_ENGINEERING.md): how the port works and what is known about the game's code
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version
 - [THIRD_PARTY.md](THIRD_PARTY.md): other people's software used here, with licences and where its source is

@@ -47,6 +47,11 @@ The console's own support modules (`sdk`, `subsdk0`, `rtld`) are not used.
 - Fused multiply-add must stay fused, and the C compiler must not fuse anything else (`-ffp-contract=off`), or physics drift.
 - Game memory sits at a fixed place in a large reserved range, so a game address plus a constant is a PC address.
 
+- Every game function begins with a place for a hook (0.1.4): 14 free bytes before it and a two-byte no-op at its start
+  (`-fpatchable-function-entry=16,14`). `runtime/mods.cpp` puts a jump there for a mod's own function; the original goes on behind the
+  no-op. The compiler may not copy game functions into each other for this (`HOOKABLE` in `build_port.py`).
+- Program patches of Switch mods are translated later by `recomp/modcode.py`, from what the first recompile left in
+  `gen/recomp_state.bin`: only functions with a changed instruction, and new ones they lead to, become a DLL.
 - The Archipelago game mod is built into the code. The port keeps a stamp of it in unused space at `0x277B400`: "AOCMOD1",
   a 16-byte code of the mod's changes, and the addresses the port changes its own way (mod changes there are left out). The
   Archipelago client reads it from the running game to see whether port and client belong together [confirmed].
@@ -122,6 +127,15 @@ first function that only one of them calls.
   runs (own view), 97 = pause menu (shared picture). Before 0.1.3 a bright effect over the whole screen could pass for the menu.
 - Multiplayer mode is one byte at main+0x2783785. The preparation screen sets it by itself when its "look at the controllers" step
   (+0x140 of the screen object) finds two controllers [confirmed]. The port starts that step when an online player is there.
+- The game's sound library has one listener per split-screen player, but plays each sound once for both. Its innermost voice objects
+  (vtables main+0x27750C0 and main+0x2775390) hold 0x30 bytes per listener at [+0x128], the first float being how loud that listener
+  hears it [confirmed]; their players ([+0x80], next +0x10) lead to the console's audio voices at [+0x20]+0x30. The port reads these
+  at every library update (hook main+0x1A50A80) and mixes the sound once per PC. Players 3 and 4 have no listener; for them the port asks
+  the game's own function how loud a sound is at their camera's distance (calls at main+0x1A5124C, +0x1A51388).
+- The game narrows the view and moves the camera closer for split screen (view angle 26 instead of 37 degrees, distance 850 instead of
+  1015) [confirmed, measured]. The port puts the single-player values back for every player.
+- The frame of the slate attack is a screen effect of its own: byte +0x52E of the display body switches it, and the photo in it is taken
+  by a function that is told player 1 or 2 and copies that half of the picture drawn next [confirmed].
 - The zoomed small map draws a larger picture cut to the same place, and the marks of both players' maps can come in one batch.
 
 ## 9. Controls
@@ -142,8 +156,10 @@ first function that only one of them calls.
 
 - Uneven camera movement at the Sheikah Tower at high frame rates. Once, in a new game at 120 FPS or more, the camera circled the
   tower and rose far above it. [guess] The end of a scene timer or camera path is stepped over.
-- A lake drawn black in one battle, after DLSS was switched from Balanced to Performance while playing. Cause unknown.
-- The view of an online guest feels closer than in single player: the camera shape for half a screen may still be in use [guess].
+- A lake drawn black in one battle, after DLSS was switched from Balanced to Performance while playing. Not reproduced. [guess] A picture the
+  game draws only once was lost: before 0.1.4 every render target became an empty one when the 3D size changed; now the old picture is
+  carried over.
+- With three or four players the white flash of the slate attack also covers the same half of the other pair's picture.
 - Hearts, the character hint and map arrows of an online guest can jump to the wrong place for a moment.
 - Correct motion of characters for DLSS (only camera motion is known to it).
 - Ultrawide pictures: the HUD and menus are made for 16:9.

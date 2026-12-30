@@ -38,8 +38,16 @@ with the same files and the same install folder. Your saves and settings stay.
 
 ## 3. First start
 
-A window asks whether to connect to Archipelago. Choose **Play without Archipelago** for the normal game. You can also
-import an existing Age of Calamity save there (the file named `svdt`), or start a new one.
+The start window lists your saves with when each was last played. Pick one and press **Play Vanilla** for the normal game.
+
+- **New** adds an empty save, **Import** copies an existing Age of Calamity save (the file named `svdt`) into the list.
+- **Rename** (or F2) gives the save a name of your own. **Remove** takes it off the list; the file is kept in `saves\backups`.
+- **Play Archipelago** is for multiworld randomizer games, see [section 7](#7-archipelago). You can ignore it otherwise.
+
+To change to another save later, use **File > Choose Another Save**. **File > Show Start Window at Launch** turns the window off;
+the game then starts with the vanilla save you played last.
+
+**Mods...** in the start window adds mods and turns them on and off, see [MODDING.md](MODDING.md#for-players).
 
 Good settings to begin with, in the **Graphics** menu:
 
@@ -116,17 +124,26 @@ Things to know:
 - The code contains the room's password: send it only to people you want in your game. Copy and send it again each time you open a
   room, because an old one may not work any more.
 - Guests can only send controls. The connection is encrypted with the password on its whole way, also through Cloudflare.
-- The host's upload speed decides how well it runs: about 10 Mbit/s for each guest PC.
+- The host's upload speed decides how sharp the picture is. The port adapts it by itself, from 1280x720 to 2560x1440, using about 3 to
+  26 Mbit/s for each guest PC.
 - While joined, the **Controls** menu picks a controller for each player at that PC, changes the keyboard and mouse keys and
   calibrates the gyro. **View** has the volume and full screen.
-- Multiplayer mode goes on by itself on the battle preparation screen. A friend who joins during a battle plays from the next one on.
+- Multiplayer mode goes on by itself on the battle preparation screen. A friend who joins during a battle that
+  began without friends plays from the next one on.
+- A friend who leaves can come back in the middle of the battle with the same code. Until then the computer plays their
+  hero, and anybody can change to it.
+- Everyone hears the fight around their own hero; music, dialogue and announcements are the same for all.
 
 ## 7. Archipelago
 
 1. Install [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) and the
    [Age of Calamity world](https://github.com/DrPuffball/aoc-archipelago), version 0.9.104 or newer.
-2. Start the port and type the room's address, your slot name and the password in the window that opens. The client
-   connects, sets up this seed's save and starts the game.
+2. Start the port, press **Play Archipelago**, type the room's address, your slot name and the password, and press **Connect**. The
+   client connects, sets up this seed's save and starts the game.
+3. Next time, pick that run in the list of saves and press **Connect**.
+
+To go on with a run you began elsewhere, type its room and slot, choose **Import > Into the Archipelago game**, pick the save file, and
+press **Connect**. The port's present save of that run is backed up first.
 
 Each seed and slot has its own save, so your normal save is not touched. The options are explained in the Age of
 Calamity world's own setup guide. Frame rate is set in the port's Graphics menu, not in the client.
