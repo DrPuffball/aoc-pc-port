@@ -58,8 +58,18 @@ Good settings to begin with, in the **Graphics** menu:
 | Sharper | High (60 FPS, 1440p) |
 | Fast graphics card and screen | Ultra (120 FPS, 1440p) |
 
-If it doesn't run smoothly, lower **Resolution** first, then **Frame Rate**. Both change while you play. Entries marked
-"(restart)" need the game to be started again.
+The presets also set two things the Switch could not afford. You can set them one by one as well:
+
+- **Render Distance**: how far away grass, bushes and small rocks are drawn, 1 to 8 times as far as on the Switch. Changes at once.
+- **Shadow Quality**: finer sun shadows, 2 or 4 times.
+
+**Battle Picture Shape > Fill the Window** lets battles fill a window or screen of any shape and show more of the battlefield. The map, menus and
+cutscenes stay 16:9. In split screen every player gets the same share. Online games stay 16:9 for everyone.
+**Battle Display Position** says where the hearts, small map and objective go then: to the window's edges, or in their standard 16:9 places. Button prompts
+always stay near the middle.
+
+If it doesn't run smoothly, lower **Resolution** first, then **Frame Rate**. Both change while you play.
+Only **Graphics Card** needs the game to be started again; it asks first.
 
 ## 4. Controls
 
@@ -91,7 +101,8 @@ table, press OK and leave them alone for 3 seconds. The port remembers the resul
 ## 5. Two to four players on one PC
 
 Two players use the game's own split screen: start it as in the original game. The keyboard and mouse are always
-player 1. Choose who has which controller in **Controls > Player 1-4 Controller**.
+player 1. Every player has one controller; choose who has which in **Controls > Player 1-4 Controller**. To play with controllers
+only, switch off **Controls > Play with Keyboard and Mouse**.
 
 Three and four players are experimental, with a quarter of the screen each. In missions with fewer heroes, other
 heroes you have unlocked join in.

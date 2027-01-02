@@ -80,7 +80,24 @@ The console's own support modules (`sdk`, `subsdk0`, `rtld`) are not used.
   constants, which therefore have to be saved with each shader.
 - Quads drawn with an indirect command need to be turned into triangles first, or thin white lines cross the screen.
 - Objects between camera and hero fade with a 4x4 dot pattern. It looks right only if the final picture is not shrunk by
-  a single bilinear step.
+  a single bilinear step. The shaders take the pixel's place in 16-bit floats, which are too coarse from pixel 1024 on; the port
+  takes the place modulo 1024 first (`spirv_fade_fix`).
+- Some whole-picture effects read the very picture they draw into (the colours during a special attack, for one). On PC cards, which draw in tiles,
+  that breaks into bars of 16 pixels. Such a draw reads a copy (`read_twin`).
+- Distances live in the game's object files. Every object type has a loader; the port changes numbers while they load
+  (`runtime/detail.cpp`). What the console leaves out by distance is almost only the fields of plants and small rocks
+  (type `1a83479f`, loader main+0x1100130, four distances per kind, read every picture by main+0x10F8710): only 20 of 4019 models have
+  a distance of their own, and no sampled model file has a second, coarser version [confirmed]. The sun's shadow map is one texture object
+  (type `72233e17`, 2048x4096, loader main+0x1528430).
+- The real camera is made by main+0x13D4F70 from the scene's angle (+0x12E8, up and down) and shape (+0x12EC). For a window of another
+  shape both are changed for that call only. The picture keeps its 16:9 size, is drawn squeezed and stretched when shown; the
+  2D pieces are squeezed back and moved to their edge. The renderer reads the shape from each picture's own camera, so picture and display
+  can't disagree.
+- The HUD goes only into the finished sRGB picture. Lighting steps drawn as one big triangle keep the 2D camera of an earlier draw
+  bound, so a check by camera alone takes them for HUD pieces.
+- Divine Beast battles draw no depth-only pass. The scene's camera is then the one most 3D draws of the picture share.
+- The results screen shows a picture of the battle that was stored when the battle stopped. With three or four players the 3D picture changes
+  between half and full width at that moment, and the port carries the stored picture over.
 
 ## 6. Frame rate
 
@@ -122,6 +139,24 @@ first function that only one of them calls.
   each update that handles their hero, controls, camera or map.
 - Heroes who are far away do not exist as units. In missions with fewer heroes, unlocked ones are added to the party
   before the battle, and moved along when the mission script moves player 1.
+- Putting another hero's record into player 1's or 2's place (`[party+0x2990+8p]+8`) is done by several threads at once (cameras, small map, aiming sight,
+  KO count). It has to be one counted exchange: with separate ones the wrong hero sometimes stayed there for good [confirmed].
+- main+0xFC2DE0 prepares both views for drawing, main+0xFA78E0 one of them. The view object keeps how light the scene is at +0x1130 (1, down to 0.25 during a
+  special attack) and moves it one step per call, so it has to be kept per player [confirmed].
+- The camera manager also holds two story-camera paths (+0x910, 0x9C0 each). A scene that begins while players 3 and 4's cameras are in place has to be moved to
+  the shared set, or it plays on two of the four views only [confirmed].
+- Mission scripts are lists of conditions: a number for the question, a "not" flag, then its values (0 n = event n is done, 90 = split screen is on, 300 x = a player
+  is character x, 70 a b = a player is in an area). Done events are bits at `[party manager+0x28]+0x12C514` [confirmed].
+- The battle display (everything below main+0xF89840) runs on a thread of its own beside the main thread. Whatever swaps heroes or controllers for players 3 and 4
+  has to wait for it, or a wheel or gauge now and then takes the wrong hero [confirmed].
+- In split screen about one picture in a thousand brings only one of its two halves into the window's image; the other half then still holds an old picture
+  [confirmed; the reason is unknown]. The port shows that view's picture before it once more.
+- Effects can be meant for one view only (+0x12 of the effect, bits 0 and 1). They are made while their hero's update runs: the loop over all units is in
+  main+0x8585C0, and the unit at its call (main+0x8597B4) tells whose effect it is [confirmed].
+- Which Divine Beast a unit is stands in bits 48 to 51 of its record's word at +0x20 (Ruta, Rudania, Medoh, Naboris). Naboris counts turning to the right as positive, the
+  others don't; that matters for a mouse [confirmed].
+- World map: main+0xBF58E0 picks the side on which a mission's panel opens, by the marker's place. While exactly one mission is cleared it skips that question and uses
+  one side for all, so panels at the map's edge are cut off. The console game should do the same [confirmed in the code].
 - Online: only the host runs the game. Guests get VP8 video and Opus sound over one encrypted connection
   (PBKDF2, AES-256-GCM) and send their controls. Rooms on a home network are found by a UDP question on port 38455.
 - An invite code holds the password and every address the host can be reached at (home network, public address if the router opened
@@ -138,11 +173,22 @@ first function that only one of them calls.
   hears it [confirmed]; their players ([+0x80], next +0x10) lead to the console's audio voices at [+0x20]+0x30. The port reads these
   at every library update (hook main+0x1A50A80) and mixes the sound once per PC. Players 3 and 4 have no listener; for them the port asks
   the game's own function how loud a sound is at their camera's distance (calls at main+0x1A5124C, +0x1A51388).
+- The height of the 3D picture is 810 lines docked, 720 in split screen and 540 handheld, chosen by two mode flags; the port always uses the full height.
 - The game narrows the view and moves the camera closer for split screen (view angle 26 instead of 37 degrees, distance 850 instead of
   1015) [confirmed, measured]. The port puts the single-player values back for every player.
 - The frame of the slate attack is a screen effect of its own: byte +0x52E of the display body switches it, and the photo in it is taken
   by a function that is told player 1 or 2 and copies that half of the picture drawn next [confirmed].
 - The zoomed small map draws a larger picture cut to the same place, and the marks of both players' maps can come in one batch.
+
+### Rows for players 3 and 4, camera height, boss bar
+
+- The table of who plays whom has two rows (0x3C0 bytes, at the party object + 0x2990). Players 3 and 4 have rows of their own outside the game's memory: every
+  recompiled load of a row or of the table's address asks which pair of players the running thread works for. Lending rows 1 and 2 for a moment let one
+  player's action show up for another.
+- The ground-height helper F_fb0690 takes a player number for places without ground data and returns that hero's height. Five of its eleven callers in the
+  camera code always pass player 0, so another player's camera could go to player 1's height. The port passes the camera's own player.
+- The boss bar (opened by F_d8e0d0 from F_d8b830, once per player's display) is asked for each pair in turn. A pair without a target closed the bar of the other one; each
+  pair keeps its own target now. Open: why the outpost's sign stays where one player sees the boss's name.
 
 ## 9. Controls
 
@@ -151,6 +197,13 @@ first function that only one of them calls.
 - The mouse turns the camera directly instead of acting as a stick; when an aiming sight is active it moves the sight.
 - A unit's running move is behind the pointer at +0x1B8: +0x40 is the move, +0x42 its kind. Impa's two steered attacks are
   kinds 3 and 0x13 [confirmed].
+- Online, a guest's PC sends mouse movement, and the host uses it like a mouse of its own for that player. The host tells each guest
+  whether the mouse aims, turns the camera or is a pointer in a menu. The pause menu belongs to the player who opened it.
+- The picture behind the pause menu is a copy of the whole 3D picture, taken when the menu opens and drawn over the whole screen as one quad (then blurred through
+  480x270). In split screen the port draws the pausing player's views for the moment of the copy and enlarges the quad so that only that player's half shows.
+- The small SRGB picture used for that blur (480x270) belongs to the display, not to the scene: it must keep its size when the 3D resolution changes [confirmed].
+- The program's icon is made during the build: file 0x21DA4439 of the archive ScreenLayout holds Terrako's drawing in pieces (one BC3 texture of 512x512),
+  `tools/game_icon.py` knows their places and puts them together.
 
 ## 10. Speed
 
@@ -165,9 +218,11 @@ first function that only one of them calls.
 - A lake drawn black in one battle, after DLSS was switched from Balanced to Performance while playing. Not reproduced. [guess] A picture the
   game draws only once was lost: before 0.1.4 every render target became an empty one when the 3D size changed; now the old picture is
   carried over.
-- With three or four players the white flash of the slate attack also covers the same half of the other pair's picture.
+- Whether the game caps how many units and effects show at once. In one crowd 120 of 140 units had a body; the rest were not placed yet. No cap found so far, but not searched thoroughly.
+- With three or four players the white flash of the slate attack, used by player 3 or 4, also covers the view above it for about 0.3 s. It is not a display piece and not one
+  of the effects made for one view; it is drawn into the 3D picture before trails and sparks.
 - Hearts, the character hint and map arrows of an online guest can jump to the wrong place for a moment.
 - Correct motion of characters for DLSS (only camera motion is known to it).
-- Ultrawide pictures: the HUD and menus are made for 16:9.
+- Pictures of other shapes: the HUD and menus are made for 16:9. The port only widens battles (the camera built by the function at 0x13D4F70 takes a view angle and a shape) and moves the HUD pieces itself.
 - AMD and Intel graphics cards and PCs with less than 32 GB of memory are untested. Online play worked between two homes
   once (2026-12-28, two players, version 0.1.2).

@@ -1,5 +1,71 @@
 # Changelog
 
+## 0.1.6 (early test version)
+
+- Every player has exactly one controller, also when you play alone: a second one that is plugged in no longer steers player 1 too. Keyboard and mouse
+  are always player 1, and **Controls > Play with Keyboard and Mouse** switches them off (also in AoC Join)
+- **Graphics > Render Distance**: grass, bushes and small rocks up to 8 times as far away as on the console, changed while playing
+- **Graphics > Shadow Quality**: finer sun shadows, 2 or 4 times
+- **Graphics > Battle Picture Shape**: battles can fill a window of any shape, also while you resize it. The map, menus and cutscenes
+  stay 16:9. In split screen every player gets the same share of the window. Online games stay 16:9
+- **Graphics > Battle Display Position**: hearts, small map and objective move to the window's edges, or stay in their standard 16:9 places
+- The FPS counter stays in the window's top right corner
+- Divine Beasts with three or four players: everyone fires at their own rate (before, one player could take all the shots), and with Vah Naboris players 3 and 4
+  see where they aim: a green and a pink marker on the ground
+- Players 3 and 4 have their own aiming sight for Link's bow (before, they had none and saw the one of player 1 or 2).
+- Three and four players: the hero list shows all four heroes in every view, Master Kohga, Impa, Urbosa and others have their own gauge or symbols in the lower views too, and
+  aiming sights, button prompts and name labels show only where they belong
+- With three or four players, the scene after a battle is no longer stretched for its first seconds, and the views no longer stretch while the battle fades out (the same views are used online)
+- The presets set the first two as well. The Switch preset is the console's picture
+- Graphics settings change in the running game. Only another graphics card needs a restart, and the port asks first
+- Mouse and keyboard work fully for players who join online: aiming, attacks that are steered, menus and the map
+- With three or four players, the frozen battle picture is back behind the results, and the FPS counter shows the real rate in scenes
+- DLSS now also works in Divine Beast battles. Before, the lower resolution was only enlarged there and trembled a little
+- Divine Beast battles with DLSS on and two to four players no longer show a black picture under the display
+- With three or four players the Sheikah Tower scene after a battle could show two views and never reach the map. It now always ends as it should
+- An icon at last: the port gets Terrako, put together on your PC from your own game files while it is built. The builder and AoC Join have simple ones of their own.
+- Split screen and online: behind the pause menu is now only the view of the player who paused, not two views on top of each other.
+- Split screen and online: during strong attacks one view no longer flashes up with a squeezed copy of the whole picture
+- With three or four players, two special attacks at the same time no longer show one player the camera of the other
+- The "return the controller to its neutral position" screen names player 1 correctly
+- Split screen is drawn at the full resolution you set. The console drew it with about 11% fewer lines, and so did the port until now
+- Split screen: no more ghost copies of the texts on the results screen, and with three or four players the views have the right shape from the first moment
+- Teba: the mouse aims his charged shots sideways too, not only up and down
+- The A button on the special gauge stands in its place in wide windows, however many hearts the hero has
+- Every display piece in a split-screen or online view stands where it stands with one player: hearts, hero list, objective, found items, map,
+  dialogue, messages, boss bar
+- Three and four players: names over heads, enemies and scenery flicker and go missing much less often. The game keeps one set of values for two views, and the
+  other two players overwrote it
+- Three and four players: no view shows another player's hero any more, and a special attack darkens only the view of the player who does it
+- Three and four players: each player zooms their own small map
+- Three and four players: story scenes in the middle of a battle play as one picture for everybody, and the views come back afterwards
+- "Water and Fire" and "Air and Lightning" with three or four players: everybody is there when a Blight fight starts, and everybody comes out again
+- "EX Battle for Kakariko Village": a hero the mission needs on the Divine Beast stays there and can be played there
+- Online: the picture behind the pause menu fills the screen with two players as well
+- World map: the panel of a mission at the map's left edge no longer opens half outside the picture (a fault of the game itself, it shows while exactly one
+  mission is cleared)
+- Vah Naboris: the mouse aims left and right the right way round, and also works before the special attack
+- Three and four players: a rune or rod wheel no longer shows in another player's view, and the hero list no longer vanishes.
+- Three and four players: effects around a hero that only their own player should see now go to the right player.
+- Three and four players, online too: no more single wrong pictures (another player's view flashing up for an instant).
+- Things between the camera and the hero fade evenly at every resolution. Before, the fade broke into stripes and blocks right of or below pixel 1024
+- Special attacks: the scene no longer breaks into dark and light bars of blocks (seen online with two players)
+- Divine Beasts with three or four players: a pause menu opened by player 3 or 4 can be used and closed by them, and they can use the results screen and the map
+- Three and four players: players 3 and 4 have their own entries in the game's list of who plays whom. Before, they borrowed those of players 1 and 2 for moments,
+  so one player's action could show up for another
+- Two to four players: a camera no longer leaves its hero for another player's height when they stand far apart in height (a fault of the game itself)
+- Three and four players: the health bar at the top appears when you fight a boss. Before, it never did
+- The weak-point gauge keeps its shape while its parts break away
+- Online: when a player leaves in mid-battle, the others keep their full views
+
+Known faults:
+
+- With three or four players the top of the screen shows an outpost's sign and health bar where one player sees a boss's name
+- The sign over an enemy for the bomb rune is sometimes only a spark, and the "Defeated!" box can lose its picture (three and four players)
+- Names over heads can still flicker or stand wrong for a moment, and the KO counter can lie over the pause menu
+- Online: the portraits of the other players in the hero list can be dark or empty
+- Online with three or more players: a player's own attack sounds were missing once, and one player's picture rocked; neither is explained yet
+
 ## 0.1.5 (early test version)
 
 - Mods work together better. Several mods that bring an archive of their own no longer push each other out, and when two mods change the same

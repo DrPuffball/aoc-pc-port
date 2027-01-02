@@ -20,7 +20,7 @@ typedef struct AocCpu {
     uint64_t x[32];
     AocVec q[32];
     uint32_t nzcv[4];
-    uint64_t internal[6];       /* the port's own; leave as it is */
+    uint64_t internal[9];       /* the port's own; leave as it is */
 } AocCpu;
 typedef void (*AocFn)(AocCpu *c);
 

@@ -44,26 +44,27 @@ The full steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md). If something goes wrong,
 | Story missions, world map, menus, cutscenes, movies, sound | Working in the battles tested; not every mission has been played |
 | Resolution from 1280x720 to 5120x2880, changed while playing | Working; 3840x2160 is the highest one tested |
 | 30 to 240 FPS at normal game speed | Working; story cutscenes and movies stay at 30 as in the original |
-| Keyboard and mouse, with mouse camera and mouse aiming | Working |
+| Keyboard and mouse, with mouse camera and mouse aiming | Working, also for players who join online |
 | Controllers: Switch, Switch 2, Xbox, PlayStation, with gyro where the controller has it | Switch Pro and Switch 2 tested; the others should work. Gyro calibration is new in 0.1.3 and tested with a pretend controller only |
 | DLC | Working; without DLC the app builds the game without it |
 | Two players on one PC | Working |
-| Three and four players on one PC | **Experimental**: tested with pretend controllers only |
-| Online play for two to four | **Experimental**: one code to join, no account. Played between two homes on 2026-12-28 with 0.1.2 (two players, with Archipelago on the host); the new connection and the join program in 0.1.3 were tested on one PC, through the internet. Leaving and coming back, and a sound of its own for each PC (0.1.4), were tested on one PC only, like three and four players online |
+| Three and four players on one PC | **Experimental**: tested with pretend controllers only, with nearly every hero and in all twelve Divine Beast battles |
+| Online play for two to four | **Experimental**: one code to join, no account. Played between two homes on 2026-12-28 with 0.1.2 (two players, with Archipelago on the host); the new connection and the join program in 0.1.3 were tested on one PC, through the internet. Leaving and coming back, and a sound of its own for each PC (0.1.4), were tested on one PC only, like three and four players online, up to four PCs with a mouse each |
 | Joining with a small program instead of the full port (`AoC.Join.exe`) | New in 0.1.3; updates itself |
 | [Archipelago](https://archipelago.gg) randomizer | Working in the battles tested, with the [Age of Calamity world](https://github.com/DrPuffball/aoc-archipelago) |
 | NVIDIA DLSS | Included, for GeForce RTX cards (Graphics > NVIDIA DLSS, off at first). Hidden on PCs that can't run it. Not used in split screen |
+| Render distance and shadow quality beyond the console | New: Graphics menu, changed while playing |
 | Several saves: pick, import, rename, last played | New in 0.1.4 ([how it works](SETUP_GUIDE.md#3-first-start)) |
 | Mods, made for the port or for the Switch game, with on / off and order | New in 0.1.4 ([for players and mod makers](MODDING.md)) |
 | Updates from inside the port, for the port and the Archipelago world | New in 0.1.2 ([how it works](SETUP_GUIDE.md#8-updates)) |
-| Ultrawide screens | Not supported yet; the picture is 16:9 |
+| Ultrawide and other window shapes | Battles can fill the window (Graphics > Battle Picture Shape). Map, menus, cutscenes and online games are 16:9 |
 
 Measured on the test PC in five battles, one player: 3840x2160 at 60 FPS (59.8-59.9 on average), and 1920x1080 with a
 120 FPS target at 116-120 on average, with dips to about 105 in the biggest crowds.
 
 ## Known problems
 
-- Four players is heavy: about 25-45 FPS on the test PC.
+- Four players is heavy: about 30-45 FPS at 1080p on the test PC, less in big fights.
 - The Sheikah Tower camera can go wrong at high frame rates: in one new game it spun around the tower and rose far above
   it before the map opened. The game went on normally afterwards.
 - A lake looked black instead of blue in one battle with DLSS on. The cause is not known yet.
